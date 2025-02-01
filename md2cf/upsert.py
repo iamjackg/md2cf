@@ -147,8 +147,10 @@ def page_needs_updating(page, existing_page, replace_all_labels):
         # print(f"Page labels have changed: {page.title} {page.labels}")
         return True
     else:
-        existing_page_hash_match = CONTENT_HASH_REGEX.search(
-            existing_page.version.message
+        existing_page_hash_match = (
+            CONTENT_HASH_REGEX.search(existing_page.version.message)
+            if hasattr(existing_page.version, "message")
+            else None
         )
         if existing_page_hash_match is not None:
             original_page_hash = existing_page_hash_match.group(1)
